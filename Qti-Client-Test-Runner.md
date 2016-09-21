@@ -42,3 +42,12 @@ class SetNewTestRunner extends \common_ext_action_InstallAction
     }
 }
 ```
+
+**UPDATE**
+
+Thanks to JS we now have ready-made scripts to switch between test runners.
+
+```
+php index.php '\oat\taoQtiTest\scripts\install\SetNewTestRunner'
+php index.php '\oat\taoQtiTest\scripts\install\SetOldTestRunner'
+```
