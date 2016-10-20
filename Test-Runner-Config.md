@@ -185,11 +185,12 @@ Allows the next section button...
     'next-section' => false,
 ```
 
-### `reset-timer-after-resume` *(Default: `false`)*
-After resuming test session timers will be reset to the time when the last item has been submitted.
+### `keep-timer-up-to-timeout` *(Default: `false`)*
+By default when the test taker leaves a timed section all the items within this section are closed, making impossible to go back to this section.
+This option allows to just freeze the timer when the section is left, and allows to resume it when the test taker goes back to the section.
 
 ```php
-    'reset-timer-after-resume' => false,
+    'keep-timer-up-to-timeout' => false,
 ```
 
 ### `extraContextBuilder` *(Default: `null`)*
@@ -265,6 +266,12 @@ Some platform options located in the config file `config/taoQtiTest/testRunner.c
 
 Here is a description of those implementation options.
 
+### `reset-timer-after-resume` *(Default: `false`)*
+For the old Test Runner only, after resuming test session timers will be reset to the time when the last item has been submitted.
+
+```php
+    'reset-timer-after-resume' => false,
+```
 
 ### `test-session` *(Default: `\taoQtiTest_helpers_TestSession`)*
 Set the namespace of the TestSession class. This class will be used to manage server side of the Test Runner sessions.
