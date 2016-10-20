@@ -369,4 +369,4 @@ This means the review panel won't take care of those items. However the score is
 
 
 ### `x-tao-itemusage-seeding`
-Consider the assigned item is for seeding purpose. At the moment of the writing of this chapter, there is not yet an implementation of this feature.
+Consider the assigned item is for seeding purpose. At the moment of the writing of this chapter, there is no implementation of this feature yet.
