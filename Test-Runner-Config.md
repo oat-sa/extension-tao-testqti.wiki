@@ -30,7 +30,7 @@ Those options are located into the config file: `config/taoQtiTest/testRunner.co
 Here is a description of each platform options.
 
 
-### `timerWarning` *(Default: None)*
+### `timerWarning` *(Default: None)* @since v2.6.1
 Defines the criteria to display the timer related warning messages. Those criteria are related to a particular scope.
 A timer can be assigned either on: the whole test, a test part, a test section or a single item.
 Here is the list of available scopes:
@@ -61,7 +61,7 @@ To setup the timer warning, you must follow this syntax and replace accordingly 
     ),
 ```
 
-### `timer` *(Default: `['target' => 'server']`)*
+### `timer` *(Default: `['target' => 'server']`)* @since v2.23.0
 Configure the runner's timer. This config is provided through a subset.
 
 - `target` : The target from which computes the durations. Could be either `'client'` or `'server'`.
@@ -76,7 +76,7 @@ For more info please refer to the [Test Runner documentation](Test-Runner.md#tim
     ),
 ```
 
-### `progress-indicator` *(Default: `percentage`)*
+### `progress-indicator` *(Default: `percentage`)* @since v2.7.0
 Tells what type of progress bar to use. Can be:
 
 - `percentage` : Classic progress bar displaying the percentage of answered items
@@ -86,7 +86,7 @@ Tells what type of progress bar to use. Can be:
     'progress-indicator' => 'percentage',
 ```
 
-### `progress-indicator-scope` *(Default: `testSection`)*
+### `progress-indicator-scope` *(Default: `testSection`)* @since v2.7.0
 When the `progress-indicator` option is set to `position`, define the scope of progress (i. e.: the number of items on which the ratio is computed). Can be:
 
 - `testSection` : The progression within the current test section
@@ -97,14 +97,14 @@ When the `progress-indicator` option is set to `position`, define the scope of p
     'progress-indicator-scope' => 'testSection',
 ```
 
-### `progress-indicator-forced` *(Default: `false`)*
+### `progress-indicator-forced` *(Default: `false`)* @since v2.12.0
 Force the progress indicator to be always displayed
 
 ```php
     'progress-indicator-forced' => false,
 ```
 
-### `test-taker-review` *(Default: `true`)*
+### `test-taker-review` *(Default: `true`)* @since v2.7.0
 Enables the test taker review screen, which is a side panel bringing the possibility to navigate through the test items and flag them for later review.
 Then the test option `x-tao-option-reviewScreen` must be assigned to each item that needs this review panel.
 Please see the chapter [Test Options](#test-options) for more information.
@@ -113,7 +113,7 @@ Please see the chapter [Test Options](#test-options) for more information.
     'test-taker-review' => true,
 ```
 
-### `test-taker-review-region` *(Default: `left`)*
+### `test-taker-review-region` *(Default: `left`)* @since v2.7.0
 When the test taker review screen is enabled, set the position of the side panel. Can be:
 
 - `left`
@@ -123,14 +123,14 @@ When the test taker review screen is enabled, set the position of the side panel
     'test-taker-review-region' => 'left',
 ```
 
-### `test-taker-review-force-title` *(Default: `false`)*
+### `test-taker-review-force-title` *(Default: `false`)* @since v2.11.0
 Forces a unique title for all test items. When enabled even if each item has its own label a default label is displayed instead.
 
 ```php
     'test-taker-review-force-title' => false,
 ```
 
-### `test-taker-review-item-title` *(Default: `Item %d`)*
+### `test-taker-review-item-title` *(Default: `Item %d`)* @since v2.11.0
 A unique title for all test items, when the option `test-taker-review-force-title` is enabled.
 This title will be processed through a `sprintf()` call, with the item sequence number as argument, so you can easily insert the sequence number inside the title.
 **Note:** Since this is brought by a config entry it is not possible to manage translation of the default title.
@@ -139,7 +139,7 @@ This title will be processed through a `sprintf()` call, with the item sequence 
     'test-taker-review-item-title' => 'Item %d',
 ```
 
-### `test-taker-review-scope` *(Default: `test`)*
+### `test-taker-review-scope` *(Default: `test`)* @since v2.9.0
 Limits the test taker review screen to a particular scope. Can be:
 
 - `test` : the whole test
@@ -150,42 +150,42 @@ Limits the test taker review screen to a particular scope. Can be:
     'test-taker-review-scope' => 'test',
 ```
 
-### `test-taker-review-prevents-unseen` *(Default: `true`)*
+### `test-taker-review-prevents-unseen` *(Default: `true`)* @since v2.7.0
 Prevents the test taker to access unseen items.
 
 ```php
     'test-taker-review-prevents-unseen' => true,
 ```
 
-### `test-taker-review-can-collapse` *(Default: `false`)*
+### `test-taker-review-can-collapse` *(Default: `false`)* @since v2.10.0
 Allows the test taker to collapse the review screen: when collapsed the component is reduced to one tiny column.
 
 ```php
     'test-taker-review-can-collapse' => false,
 ```
 
-### `test-taker-unanswered-items-message` *(Default: `true`)*
+### `test-taker-unanswered-items-message` *(Default: `true`)* @since v5.26.0
 Enable/Disable the warning message about unanswered items at the end of the test.
 
 ```php
     'test-taker-unanswered-items-message' => true,
 ```
 
-### `exitButton` *(Default: `false`)*
+### `exitButton` *(Default: `false`)* @since v2.7.0
 Replace the logout button by an exit button...
 
 ```php
     'exitButton' => false,
 ```
 
-### `next-section` *(Default: `false`)*
+### `next-section` *(Default: `false`)* @since v2.14.0
 Allows the next section button...
 
 ```php
     'next-section' => false,
 ```
 
-### `keep-timer-up-to-timeout` *(Default: `false`)*
+### `keep-timer-up-to-timeout` *(Default: `false`)* @since v5.28.0
 By default when the test taker leaves a timed section all the items within this section are closed, making impossible to go back to this section.
 This option allows to just freeze the timer when the section is left, and allows to resume it when the test taker goes back to the section.
 
@@ -193,7 +193,7 @@ This option allows to just freeze the timer when the section is left, and allows
     'keep-timer-up-to-timeout' => false,
 ```
 
-### `extraContextBuilder` *(Default: `null`)*
+### `extraContextBuilder` *(Default: `null`)* @since v2.19.0
 Sets an extra AssessmentTestContext builder class.
 This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
 
@@ -201,7 +201,7 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
     'extraContextBuilder' => null,
 ```
 
-### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins.md))*
+### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins.md))* @since v2.20.0
 A collection of plugins related config sets
 This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
 
@@ -209,49 +209,49 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
     'plugins' => [],
 ```
 
-### `csrf-token` *(Default: `true`)*
+### `csrf-token` *(Default: `true`)* @since v2.22.0
 Enable the cross site request forgery token. For more info please refer to the [Test Runner documentation](Test-Runner.md#token).
 
 ```php
     'csrf-token' => true,
 ```
 
-### `enable-allow-skipping` *(Default: `false`)*
+### `enable-allow-skipping` *(Default: `false`)* @since v3.1.0
 Enable Allow/Disallow Skipping feature. When enabled (true), the test taker will have to provide a response to each item having the `allow skipping` option disabled.
 
 ```php
     'enable-allow-skipping' => false,
 ```
 
-### `force-branchrules` *(Default: `false`)*
+### `force-branchrules` *(Default: `false`)* @since v5.6.0
 Force branch rules to be executed even if the current navigation mode is non-linear.
 
 ```php
     'force-branchrules' => false,
 ```
 
-### `force-preconditions` *(Default: `false`)*
+### `force-preconditions` *(Default: `false`)* @since v5.6.0
 Force preconditions to be executed even if the current navigation mode is non-linear.
 
 ```php
     'force-preconditions' => false,
 ```
 
-### `path-tracking` *(Default: `false`)*
+### `path-tracking` *(Default: `false`)* @since v5.6.0
 Enable path tracking (consider taken route items, rather than default route item flow for navigation).
 
 ```php
     'path-tracking' => false,
 ```
 
-### `always-allow-jumps` *(Default: `false`)*
+### `always-allow-jumps` *(Default: `false`)* @since v5.7.0
 Always allow jumps, even if the current navigation mode is linear.
 
 ```php
     'always-allow-jumps' => false,
 ```
 
-### `check-informational` *(Default: `true`)*
+### `check-informational` *(Default: `true`)* @since v5.11.0
 Checks if items are informational. This will change the behavior of the review panel:
 the informational items are not taken into account in the answered/flagged counters.
 
@@ -266,26 +266,26 @@ Some platform options located in the config file `config/taoQtiTest/testRunner.c
 
 Here is a description of those implementation options.
 
-### `reset-timer-after-resume` *(Default: `false`)*
+### `reset-timer-after-resume` *(Default: `false`)* @since v2.13.1
 For the old Test Runner only, after resuming test session timers will be reset to the time when the last item has been submitted.
 
 ```php
     'reset-timer-after-resume' => false,
 ```
 
-### `test-session` *(Default: `\taoQtiTest_helpers_TestSession`)*
+### `test-session` *(Default: `\taoQtiTest_helpers_TestSession`)* @since v2.25.0
 Set the namespace of the TestSession class. This class will be used to manage server side of the Test Runner sessions.
 
 ```php
     'test-session' => '\taoQtiTest_helpers_TestSession',
 ```
 
-### `bootstrap` *(Default: see sample below)*
+### `bootstrap` *(Default: see sample below)* @since v2.28.0
 For the new Test Runner only, defines the config set that will be provided though the bootstrap.
 
 - `serviceExtension` : The name of the extension containing the controller used as test runner service
 - `serviceController` : The name of the controller used as test runner service
-- `timeout` : The network timeout, in seconds.
+- `timeout` : The network timeout, in seconds. @since v2.30.0
 - `communication` : Config for the communication channel, which allows a bidirectional dialog with the server.
     - `enabled` : Enables the communication channel
     - `type` : The type of communication channel to use. For now the only available type is `poll`.
@@ -333,33 +333,33 @@ Obviously, there are not covered by this documentation.
 Here is a description of the currently available options.
 
 
-### `x-tao-option-reviewScreen`
+### `x-tao-option-reviewScreen` @since v2.15.0
 Displays the review/navigation panel. The platform option `test-taker-review` must be enabled in order to make this working.
 Please see the chapter [Platform Options](#platform-options) for more information.
 
-### `x-tao-option-markReview`
+### `x-tao-option-markReview` @since v2.14.0
 Displays the mark for review button when the [review/navigation panel](#x-tao-option-reviewscreen) is enabled.
 
-### `x-tao-option-exit`
+### `x-tao-option-exit` @since v2.14.0
 Displays an exit button that allow to finish and exit the test before its conventional end.
 
-### `x-tao-option-nextSection`
+### `x-tao-option-nextSection` @since v2.15.0
 Displays the next section button
 
-### `x-tao-option-nextSectionWarning`
+### `x-tao-option-nextSectionWarning` @since v2.15.0
 Displays a next section button, that warns, when clicked, the user that they will not be able to return to the section.
 
-### `x-tao-option-endTestWarning`
+### `x-tao-option-endTestWarning` @since v5.20.0
 Displays a warning before the user finishes the test
 
-### `x-tao-option-noExitTimedSectionWarning`
+### `x-tao-option-noExitTimedSectionWarning` @since v5.22.0
 Disables the warning automatically displayed upon exiting a timed section
 
-### `x-tao-option-calculator`
+### `x-tao-option-calculator` @since v2.28.0
 Displays the calculator button, that bring a basic four function calculator
 
 
-## Item Usage
+## Item Usage @ v5.11.0
 
 The item categories are not only managed to be used as Test Runner options in TAO. Some of them are also dedicated to the item purpose.
 
