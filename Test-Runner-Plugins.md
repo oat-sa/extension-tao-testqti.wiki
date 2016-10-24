@@ -14,15 +14,26 @@ Test Runner Plugins
         - [Collapser](#collapser)
         - [Rubric Block](#rubric-block)
     - [Control Plugins](#control-plugins)
-        [Connectivity Check](#connectivity-check)
-        [Duration Record](#duration-record)
-        [Progress Indicator](#progress-indicator)
-        [Test State](#test-state)
-        [Timer Indicator](#timer-indicator)
-        [Title Indicator](#title-indicator)
+        - [Connectivity Check](#connectivity-check)
+        - [Duration Record](#duration-record)
+        - [Progress Indicator](#progress-indicator)
+        - [Test State](#test-state)
+        - [Timer Indicator](#timer-indicator)
+        - [Title Indicator](#title-indicator)
     - [Navigation Plugins](#navigation-plugins)
+        - [Navigation and review panel](#navigation-and-review-panel)
+        - [Next button](#next-button)
+        - [Previous button](#previous-button)
+        - [Skip button](#skip-button)
+        - [Next section button](#next-section-button)
     - [Security Plugins](#security-plugins)
+        - [Disable right click](#disable-right-click)
     - [Tools Plugins](#tools-plugins)
+        - [Comment tool](#comment-tool)
+        - [Document Viewer](#document-viewer)
+        - [Item themes switcher](#item-themes-switcher)
+        - [Calculator](#calculator)
+        - [Zoom](#zoom)
 - [Registry](#registry)
 - [Features](#features)
 
@@ -439,172 +450,272 @@ listen | `renderitem` | | Updates the displayed title
 
 ## Navigation Plugins
 
+Those plugins are intended to manage the navigation inside the test
 
-### `review/review`
+
+### Navigation and review panel
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | Yes | Yes | Yes | Yes | -
 
+Displays and manage the navigation and review panel.
+It allows to jump to any reachable item, shows info and statistics about a particular scope (platform option).
+It also allows to mark an item for later reviews.
 
-
-- **Since:** v
+- **Since:** v2.18.0
 - **Identifier:** `review`
 - **Namespace:** `taoQtiTest/runner/plugins/navigation/review/review`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `render` | | Displays the panel, enable/disable the "Mark for review" button
+listen | `loaditem` | | Updates the panel, enable/disable the "Mark for review" button
+listen | `enabletools` | | Enables the plugin
+listen | `disabletools` | | Disables the plugin
+emit | `move` | `jump`, `scope`, `position` | Move to a particular item (through the `jump` API)
+emit | `jump` | `position`, `scope` | Jump to a particular item (through the `jump` API)
 
-### `next`
+- **API:**
+
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`jump` | | `position`, `scope` | Jump to a particular item
+`callTestAction` | `flagItem` | `position`, `flag` | Mark/unmark an item for later review
+
+
+### Next button
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+Yes | Yes | No | - | - | -
 
+Moves to the next available item or finishes the test
 
-
-- **Since:** v
+- **Since:** v2.17.0
 - **Identifier:** `next`
 - **Namespace:** `taoQtiTest/runner/plugins/navigation/next`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `enablenav` | |  Enables the button
+listen | `disablenav` | |  Disables the button
+emit | `move` | `next`, `scope` | Moves to the next item (through the `next` API)
+emit | `end` | | This is the last item
 
-### `nextSection`
+- **API:**
 
-Required | Default | Configurable | Platform Option | Test Option | Other Option
---- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`next` | | | Moves to the next available item
 
 
-
-- **Since:** v
-- **Identifier:** `nextSection`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/nextSection`
-- **Events:**
-
-Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
-
-### `previous`
+### Previous button
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+Yes | Yes | No | - | - | -
 
+Moves to the previously available item
 
-
-- **Since:** v
+- **Since:** v2.17.0
 - **Identifier:** `previous`
 - **Namespace:** `taoQtiTest/runner/plugins/navigation/previous`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `enablenav` | |  Enables the button
+listen | `disablenav` | |  Disables the button
+emit | `move` | `previous`, `scope` | Moves to the previous item (through the `previous` API)
 
-### `skip`
+- **API:**
+
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`previous` | | | Moves to the previously available item
+
+
+### Skip button
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | Yes | Yes | - | Yes | Yes
 
+Skips the current item, and move to the next available item or finishes the test.
+The button is displayed only if the current item does allow to skip (Authoring config).
 
-
-- **Since:** v
+- **Since:** v2.17.0
 - **Identifier:** `skip`
 - **Namespace:** `taoQtiTest/runner/plugins/navigation/skip`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `enablenav` | |  Enables the button
+listen | `disablenav` | |  Disables the button
+emit | `skip` | `scope` | Skips the current item (through the `skip` API)
+
+- **API:**
+
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`skip` | | | Skips the current item
 
 
-## Security Plugins
-
-### `disableRightClick`
+### Next section button
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | Yes | Yes | Yes | Yes | -
 
+Moves to the next available section or finishes the test.
+This plugin is configurable through [platform](Test-Runner-Config.md#platform-options) and [test](Test-Runner-Config.md#test-options) options.
 
-
-- **Since:** v
-- **Identifier:** `disableRightClick`
-- **Namespace:** `taoQtiTest/runner/plugins/security/disableRightClick`
+- **Since:** v2.17.0
+- **Identifier:** `nextSection`
+- **Namespace:** `taoQtiTest/runner/plugins/navigation/nextSection`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `enablenav` | |  Enables the button
+listen | `disablenav` | |  Disables the button
+emit | `move` | `next`, `section` | Moves to the next section (through the `next` API)
+
+- **API:**
+
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`next` | | `section` | Moves to the next available section
 
 
-## Tools Plugins
+## Security Plugins
 
-### `comment/comment`
+Those plugins are intended to enforce the security of the assessment test
+
+
+### Disable right click
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
 No | No | No | - | - | -
 
+Disables the right click and the context menu on items.
+
+- **Since:** v3.1.0
+- **Identifier:** `disableRightClick`
+- **Namespace:** `taoQtiTest/runner/plugins/security/disableRightClick`
 
 
-- **Since:** v
+## Tools Plugins
+
+Those plugins are intended to provide a better user experience
+
+
+### Comment tool
+
+Required | Default | Configurable | Platform Option | Test Option | Other Option
+--- | --- | --- | --- | --- | ---
+No | Yes | Yes | - | - | Yes
+
+Allows the test taker to comment an item.
+The button is displayed only if the current item does allow to comment (Authoring config).
+
+- **Since:** v2.18.0
 - **Identifier:** `comment`
 - **Namespace:** `taoQtiTest/runner/plugins/tools/comment/comment`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `enabletools` | |  Enables the button
+listen | `disabletools` | |  Disables the button
+
+- **API:**
+
+Name | Action | Parameters | Description
+--- | --- | --- | ---
+`callTestAction` | `comment` | `comment` | Sends the comment to the server
 
 
-### `documentViewer/documentViewer`
+### Document Viewer
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | Yes | No | - | - | -
 
+Displays a document as requested by an event.
 
-
-- **Since:** v
+- **Since:** v5.29.0
 - **Identifier:** `documentViewer`
 - **Namespace:** `taoQtiTest/runner/plugins/tools/documentViewer/documentViewer`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | DOM.`viewDocument` | `document` | Displays a panel to show the requested document
+listen | `renderitem` | | Enables the plugin, listen to DOM event `viewDocument`
+listen | `enabletools` | | Enables the plugin
+listen | `disabletools` | | Hides the panel and disables the plugin
+listen | `unloaditem` | | Hides the panel and disables the plugin
+listen | `move` | | Hides the panel
+listen | `skip` | | Hides the panel
 
 
-### `itemThemeSwitcher/itemThemeSwitcher`
+### Item themes switcher
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | No | Yes | - | - | Yes
 
+Allows to switch between themes through a menu listing the available themes.
+The list of available themes is configured on the platform.
 
-
-- **Since:** v
+- **Since:** v3.1.0
 - **Identifier:** `itemThemeSwitcher`
 - **Namespace:** `taoQtiTest/runner/plugins/tools/itemThemeSwitcher/itemThemeSwitcher`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | |  Shows/hides the button
+listen | `renderitem` | |  Enables the button, ensures the selected theme is applied
+listen | `enabletools` | |  Enables the button
+listen | `disabletools` | |  Disables the button
+listen | `unloaditem` | |  Disables the button
 
 
 ### Calculator
 
 Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
-No | No | No | - | - | -
+No | Yes | Yes | - | Yes | -
 
-
+Gives the student access to a basic calculator.
+The enabling of the calculator is done through a [test option](Test-Runner-Config.md#test-options).
 
 - **Since:** v2.28.0
 - **Identifier:** `calculator`
 - **Namespace:** `taoQtiTest/runner/plugins/tools/calculator`
 - **Events:**
+
+Mode | Event | Parameters | Description
+--- | --- | --- | --- | ---
+listen | `loaditem` | | Shows/hides the plugin
+listen | `renderitem` | | Enables the plugin
+listen | `enabletools` | | Enables the plugin
+listen | `disabletools` | | Hides the calculator and disables the plugin
+listen | `unoaditem` | | Hides the calculator and disables the plugin
+emit | `plugin-calculator.open` | | Notify the plugin is opened
+emit | `plugin-calculator.close` | | Notify the plugin is closed
 
 
 ### Zoom
@@ -613,15 +724,19 @@ Required | Default | Configurable | Platform Option | Test Option | Other Option
 --- | --- | --- | --- | --- | ---
 No | No | No | - | - | -
 
+Zoom in and out the item content
 
-
-- **Since:** v
+- **Since:** v3.1.0
 - **Identifier:** `zoom`
 - **Namespace:** `taoQtiTest/runner/plugins/tools/zoom`
 - **Events:**
 
 Mode | Event | Parameters | Description
 --- | --- | --- | --- | ---
+listen | `loaditem` | | Enables the plugin and shows the buttons
+listen | `renderitem` | | Enables the plugin and targets the item content
+listen | `enabletools` | | Enables the plugin
+listen | `disabletools` | | Disables the plugin
 
 
 # Registry
