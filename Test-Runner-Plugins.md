@@ -35,6 +35,7 @@ Test Runner Plugins
         - [Calculator](#calculator)
         - [Zoom](#zoom)
 - [Registry](#registry)
+    - [Registry API](#registry-api)
 - [Features](#features)
 
 
@@ -741,6 +742,137 @@ listen | `disabletools` | | Disables the plugin
 
 # Registry
 
+- **Since:** v5.0.O
+
+The plugins are now managed through a platform registry.
+This allows to manage the plugins platform wide and provide different plugins set per customer.
+
+To register a plugin, through an install/update script (replace the content by yours):
+
+```php
+use oat\taoTests\models\runner\plugins\PluginRegistry;
+...
+$registry = PluginRegistry::getRegistry();
+$registry->register(TestPlugin::fromArray([
+    'id' => 'pluginID',
+    'name' => 'pluginName',
+    'module' => 'path/to/the/plugin',
+    'description' => 'The description of the plugin',
+    'category' => 'aMainCategory',
+    'active' => true|false,
+    'tags' => [ 'some', 'tags' ]
+]));
+...
+```
+
+To gets the list of available and enabled plugins, you can now rely on the plugins service:
+
+```php
+use oat\oatbox\service\ServiceManager;
+use oat\taoTests\models\runner\plugins\TestPluginService;
+...
+$serviceManager = ServiceManager::getServiceManager();
+$pluginService = $serviceManager->get(TestPluginService::CONFIG_ID);
+...
+$allPlugins = $pluginService->getAllPlugins();
+...
+```
+
+## Registry API
+
+
+### TestPluginService->getAllPlugins()
+Retrieve the list of all available plugins (from the registry).
+
+**Returns:** an array of `TestPlugin` instances
+
+
+### TestPluginService->getPlugin(string $id)
+Retrieve a plugin by its identifier from the registry
+
+**Returns:** The `TestPlugin` or `null`
+
+
+### TestPluginService->loadPlugin(array $data)
+Load a test plugin from the given data.
+
+**Returns:** The `TestPlugin` or `null`
+
+
+### TestPluginService->activatePlugin(TestPlugin $plugin)
+Change the state of a plugin to active.
+
+**Returns:** `true` if the process succeed, or `false`
+
+
+### TestPluginService->deactivatePlugin(TestPlugin $plugin)
+Change the state of a plugin to inactive.
+
+**Returns:** `true` if the process succeed, or `false`
+
 
 # Features
 
+- **Since:** v5.28.O
+
+In addition to the platform registry, it is possible to assign a set of plugins per deliveries through a features management.
+The features are also managed through a platform registry.
+
+A the delivery level, the list of available features allow to enable/disable them.
+When a feature is disabled, the related plugins are removed for this delivery.
+
+A feature is represented by a PHP class that lists the plugins targeted by the feature.
+
+To create a feature you must inherit the class from `\oat\taoTests\models\runner\features\TestRunnerFeature`.
+
+```php
+use oat\oatbox\service\ServiceManager;
+use oat\taoTests\models\runner\features\TestRunnerFeature;
+use oat\taoTests\models\runner\plugins\TestPluginService;
+
+class MyFeature extends TestRunnerFeature
+{
+    public function __construct() {
+        $serviceManager = ServiceManager::getServiceManager();
+        $pluginService = $serviceManager->get(TestPluginService::CONFIG_ID);
+
+        parent::__construct(
+            'myFeature',                    // the inner name of the feature
+            ['myPlugin'],                   // the list of plugins the feature contains
+            true,                           // enabled by default
+            $pluginService->getAllPlugins() // the list of available plugins provided by the plugins registry
+        );
+    }
+
+    public function getLabel()
+    {
+        return __('MyFeature');
+    }
+
+    public function getDescription()
+    {
+        return __('A simple feature that rocks!');
+    }
+}
+```
+
+Then to publish your new feature, you still need to register it:
+
+```php
+use oat\taoTests\models\runner\features\TestRunnerFeatureService;
+
+class RegisterTestRunnerFeatures extends \common_ext_action_InstallAction
+{
+    public function __invoke($params)
+    {
+        $serviceManager = $this->getServiceManager();
+
+        $testRunnerFeatureService = $serviceManager->get(TestRunnerFeatureService::SERVICE_ID);
+        $testRunnerFeatureService->register(new MyFeature());
+
+        $serviceManager->register(TestRunnerFeatureService::SERVICE_ID, $testRunnerFeatureService);
+
+        return new \common_report_Report(\common_report_Report::TYPE_SUCCESS, 'Test runner features registered');
+    }
+}
+```
