@@ -461,7 +461,8 @@ Required | Default | Configurable | Platform Option | Test Option | Other Option
 No | Yes | Yes | Yes | Yes | -
 
 Displays and manage the navigation and review panel.
-It allows to jump to any reachable item, shows info and statistics about a particular scope (platform option).
+It allows to jump to any reachable item, shows info and statistics about a particular scope.
+See the [dedicated chapter](Test-Runner-Config#platform-options) about the options.
 It also allows to mark an item for later reviews.
 
 - **Since:** v2.18.0
