@@ -52,7 +52,7 @@ Here is a list of the standard categories:
 - `security`: plugins related to the test security
 - `tools`: general purpose tools the test may offer
 
-Some plugins can be configured through the platform options, as described in the [dedicated chapter](Test-Runner-Config.md#plugins).
+Some plugins can be configured through the platform options, as described in the [dedicated chapter](Test-Runner-Config#plugins).
 The options related to each plugins are detailed with the documentation of the concerned plugin.
 
 Plugins must be registered into a config file, that is managed by a [TAO registry](#registry).
@@ -367,7 +367,7 @@ Displays the current progression within the test by using a progress bar.
 - **Since:** v2.17.0
 - **Identifier:** `progressbar`
 - **Namespace:** `taoQtiTest/runner/plugins/controls/progressbar/progressbar`
-- **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config.md#platform-options)
+- **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config#platform-options)
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -408,7 +408,7 @@ Add countdown when remaining time
 - **Since:** v2.18.0
 - **Identifier:** `timer`
 - **Namespace:** `taoQtiTest/runner/plugins/controls/timer/timer`
-- **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config.md#platform-options)
+- **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config#platform-options)
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -576,7 +576,7 @@ Required | Default | Configurable | Platform Option | Test Option | Other Option
 No | Yes | Yes | Yes | Yes | -
 
 Moves to the next available section or finishes the test.
-This plugin is configurable through [platform](Test-Runner-Config.md#platform-options) and [test](Test-Runner-Config.md#test-options) options.
+This plugin is configurable through [platform](Test-Runner-Config#platform-options) and [test](Test-Runner-Config#test-options) options.
 
 - **Since:** v2.17.0
 - **Identifier:** `nextSection`
@@ -701,7 +701,7 @@ Required | Default | Configurable | Platform Option | Test Option | Other Option
 No | Yes | Yes | - | Yes | -
 
 Gives the student access to a basic calculator.
-The enabling of the calculator is done through a [test option](Test-Runner-Config.md#test-options).
+The enabling of the calculator is done through a [test option](Test-Runner-Config#test-options).
 
 - **Since:** v2.28.0
 - **Identifier:** `calculator`
