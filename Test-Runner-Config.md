@@ -12,12 +12,12 @@ Test Runner Config
 
 Most of the features of the Test Runner are configurable. Some are enabled by default, some are not.
 Thanks to the modular architecture of the new Test Runner, most of the features are provided through plugins.
-[A chapter](Test-Runner-Plugins.md) is dedicated to this aspect.
+[A chapter](Test-Runner-Plugins) is dedicated to this aspect.
 
 A subset of the Test Runner options are managed per tests, while others are platform wide.
 
 Apart the features options, there is also a config dedicated to the version of the Test Runner.
-[A chapter](Qti-Client-Test-Runner.md) is dedicated to this aspect.
+[A chapter](Qti-Client-Test-Runner) is dedicated to this aspect.
 
 
 ## Platform Options
@@ -68,7 +68,7 @@ Configure the runner's timer. This config is provided through a subset.
 This config tells on which TimeLine to rely to compute the assessment test durations.
 Caution, if the server TimeLine is always filled, the client TimeLine must be explicitly
 provided by the implementation. If the client TimeLine is missing, the durations will be zeroed.
-For more info please refer to the [Test Runner documentation](Test-Runner.md#timeline).
+For more info please refer to the [Test Runner documentation](Test-Runner#timeline).
 
 ```php
     'timer' => array(
@@ -201,7 +201,7 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
     'extraContextBuilder' => null,
 ```
 
-### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins.md))* @since v2.20.0
+### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins))* @since v2.20.0
 A collection of plugins related config sets
 This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
 
@@ -210,7 +210,7 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
 ```
 
 ### `csrf-token` *(Default: `true`)* @since v2.22.0
-Enable the cross site request forgery token. For more info please refer to the [Test Runner documentation](Test-Runner.md#token).
+Enable the cross site request forgery token. For more info please refer to the [Test Runner documentation](Test-Runner#token).
 
 ```php
     'csrf-token' => true,
