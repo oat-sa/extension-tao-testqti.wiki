@@ -28,7 +28,7 @@ The new version, let call it the New Test Runner, is based on a modular approach
 It is built using the test engine provided by the [taoTests extension](https://github.com/oat-sa/extension-tao-test/wiki/Test-Runner).
 This engine is based on the *Delegation* design pattern and provide a way to extend the features by using plugins.
 
-Both versions are configurable through the same set of options. [A chapter is dedicated to this aspect](Test-Runner-Config.md).
+Both versions are configurable through the same set of options. [A chapter is dedicated to this aspect](Test-Runner-Config).
 
 The following documentation is only related to the new version of the Test Runner.
 
@@ -565,11 +565,11 @@ Each time the runner must display a message related to an exit, it must use this
 
 ## Plugins
 
-[A chapter](Test-Runner-Plugins.md) is dedicated to the standard available plugins.
+[A chapter](Test-Runner-Plugins) is dedicated to the standard available plugins.
 
 To get more info on the plugin implementation, please refer to the [taoTests extension](https://github.com/oat-sa/extension-tao-test/wiki/Test-Runner#plugins).
 
 
 ## Options
 
-[A chapter](Test-Runner-Config.md) is dedicated to the available options and how to manage them.
+[A chapter](Test-Runner-Config) is dedicated to the available options and how to manage them.
