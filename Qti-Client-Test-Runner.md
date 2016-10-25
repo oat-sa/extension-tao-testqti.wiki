@@ -8,7 +8,7 @@ Some scripts are provided to easily activate the TestRunner in a particular vers
 From the command line of your server, type and execute the following command:
 
 ```
-php index.php '\oat\taoQtiTest\scripts\install\SetOldTestRunner'
+php index.php '\oat\taoQtiTest\scripts\install\SetNewTestRunner'
 ```
 
 The script should display this text when finished:
