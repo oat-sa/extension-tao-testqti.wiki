@@ -33,7 +33,7 @@ Old test runner activated
 ```
 
 
-### Check the Version @since v5.29.0
+### Check the Version @since v5.30.0
 
 From the command line of your server, type and execute the following command:
 
