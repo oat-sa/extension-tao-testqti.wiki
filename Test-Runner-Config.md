@@ -202,8 +202,7 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
 ```
 
 ### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins))* @since v2.20.0
-A collection of plugins related config sets
-This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
+A collection of plugins related config sets. Each particular plugin config is indexed by the plugin identifier.
 
 ```php
     'plugins' => [],
