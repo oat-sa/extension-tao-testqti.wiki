@@ -75,9 +75,10 @@ Yes | Yes | No | - | - | -
 Displays popups that requires user interactions.
 This plugin is required since it is responsible of the messages display.
 
-- **Since:** v2.18.0
-- **Identifier:** `dialog`
-- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/dialog`
+>- **Since:** v2.18.0
+>- **Identifier:** `dialog`
+>- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/dialog`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -95,9 +96,10 @@ No | Yes | No | - | - | -
 
 Displays messages when a test taker leaves the test.
 
-- **Since:** v2.30.0
-- **Identifier:** `exitMessages`
-- **Namespace:** `taoQtiTest/runner/plugins/content/dialog/exitMessages`
+>- **Since:** v2.30.0
+>- **Identifier:** `exitMessages`
+>- **Namespace:** `taoQtiTest/runner/plugins/content/dialog/exitMessages`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -114,9 +116,10 @@ Yes | Yes | Yes | - | - | Yes
 
 Sub-plugin used by the QTI Feedback feature. Displays the feedback using a modal alert.
 
-- **Since:** v5.10.0
-- **Identifier:** `itemAlertMessage`
-- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/itemAlertMessage`
+>- **Since:** v5.10.0
+>- **Identifier:** `itemAlertMessage`
+>- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/itemAlertMessage`
+
 - **Config:** Set the TAO registry entry `['taoQtiItem/qtiRunner/core/QtiRunner']['inlineModalFeedback']` to `false`
 - **Events:**
 
@@ -133,9 +136,10 @@ Yes | Yes | Yes | - | - | Yes
 
 Sub-plugin used by the QTI Feedback feature. Displays the feedback by injecting inline messages inside the item.
 
-- **Since:** v5.10.0
-- **Identifier:** `itemInlineMessage`
-- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/itemInlineMessage`
+>- **Since:** v5.10.0
+>- **Identifier:** `itemInlineMessage`
+>- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/dialog/itemInlineMessage`
+
 - **Config:** Set the TAO registry entry `['taoQtiItem/qtiRunner/core/QtiRunner']['inlineModalFeedback']` to `true`
 - **Events:**
 
@@ -152,9 +156,10 @@ Yes | Yes | Yes | - | - | Yes
 
 Displays QTI feedback
 
-- **Since:** v5.10.0
-- **Identifier:** `modalFeedback`
-- **Namespace:** `taoQtiTest/runner/plugins/content/modalFeedback/modalFeedback`
+>- **Since:** v5.10.0
+>- **Identifier:** `modalFeedback`
+>- **Namespace:** `taoQtiTest/runner/plugins/content/modalFeedback/modalFeedback`
+
 - **Config:** Set the TAO registry entry `['taoQtiItem/qtiRunner/core/QtiRunner']['inlineModalFeedback']` either to `true` or `false`
 - **Events:**
 
@@ -173,9 +178,10 @@ Yes | Yes | No | - | - | -
 
 Displays notifications into feedback popups.
 
-- **Since:** v2.18.0
-- **Identifier:** `feedback`
-- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/feedback/feedback`
+>- **Since:** v2.18.0
+>- **Identifier:** `feedback`
+>- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/feedback/feedback`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -197,9 +203,10 @@ No | Yes | No | - | - | -
 
 Shows a loading bar when the test is loading
 
-- **Since:** v2.32.0
-- **Identifier:** `loading`
-- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/loading/loading`
+>- **Since:** v2.32.0
+>- **Identifier:** `loading`
+>- **Namespace:** `taoQtiTest/views/js/runner/plugins/content/loading/loading`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -216,9 +223,9 @@ Yes | Yes | Yes | Yes | - | -
 
 Add an overlay over items when disabled
 
-- **Since:** v2.18.0
-- **Identifier:** `overlay`
-- **Namespace:** `taoQtiTest/runner/plugins/content/overlay/overlay`
+>- **Since:** v2.18.0
+>- **Identifier:** `overlay`
+>- **Namespace:** `taoQtiTest/runner/plugins/content/overlay/overlay`
 
 - **Config:**
     - `plugins`:
@@ -249,9 +256,9 @@ No | No | Yes | Yes | - | -
 
 Reduce the size of the tools when the available space is not enough
 
-- **Since:** v5.5.0
-- **Identifier:** `collapser`
-- **Namespace:** `taoQtiTest/runner/plugins/content/responsiveness/collapser`
+>- **Since:** v5.5.0
+>- **Identifier:** `collapser`
+>- **Namespace:** `taoQtiTest/runner/plugins/content/responsiveness/collapser`
 
 - **Config:**
     - `plugins`:
@@ -286,10 +293,9 @@ No | Yes | No | - | - | -
 
 Displays the test rubric blocks
 
-- **Since:** v2.18.0
-- **Identifier:** `rubricBlock`
-- **Namespace:** `taoQtiTest/runner/plugins/content/rubricBlock/rubricBlock`
-- **Events:** This plugins does not trigger events, however it listen to
+>- **Since:** v2.18.0
+>- **Identifier:** `rubricBlock`
+>- **Namespace:** `taoQtiTest/runner/plugins/content/rubricBlock/rubricBlock`
 
 - **Events:**
 
@@ -314,9 +320,10 @@ No | Yes | No | - | - | -
 
 Pauses the test when the network looses the connection
 
-- **Since:** v2.32.0
-- **Identifier:** `connectivity`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/connectivity/connectivity`
+>- **Since:** v2.32.0
+>- **Identifier:** `connectivity`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/connectivity/connectivity`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -339,9 +346,10 @@ Yes | Yes | No | - | - | -
 
 Record accurately time spent by the test taker
 
-- **Since:** v2.24.0
-- **Identifier:** `duration`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/duration/duration`
+>- **Since:** v2.24.0
+>- **Identifier:** `duration`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/duration/duration`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -364,9 +372,10 @@ No | Yes | Yes | Yes | - | -
 
 Displays the current progression within the test by using a progress bar.
 
-- **Since:** v2.17.0
-- **Identifier:** `progressbar`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/progressbar/progressbar`
+>- **Since:** v2.17.0
+>- **Identifier:** `progressbar`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/progressbar/progressbar`
+
 - **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config#platform-options)
 - **Events:**
 
@@ -385,9 +394,10 @@ Yes | Yes | No | - | - | -
 Manage the test state. Detects if the test has been paused or finished, and then leave it.
 Also detects state inconsistency, then leave immediately the test.
 
-- **Since:** v2.29.0
-- **Identifier:** `testState`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/testState/testState`
+>- **Since:** v2.29.0
+>- **Identifier:** `testState`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/testState/testState`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -405,9 +415,10 @@ Yes | Yes | Yes | Yes | Yes | -
 Manage the timers, triggers timeout
 Add countdown when remaining time
 
-- **Since:** v2.18.0
-- **Identifier:** `timer`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/timer/timer`
+>- **Since:** v2.18.0
+>- **Identifier:** `timer`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/timer/timer`
+
 - **Config:** Please refer to [the Test Runner Options chapter](Test-Runner-Config#platform-options)
 - **Events:**
 
@@ -439,9 +450,10 @@ No | Yes | No | - | - | -
 
 Display the title of current test element
 
-- **Since:** v2.17.0
-- **Identifier:** `title`
-- **Namespace:** `taoQtiTest/runner/plugins/controls/title/title`
+>- **Since:** v2.17.0
+>- **Identifier:** `title`
+>- **Namespace:** `taoQtiTest/runner/plugins/controls/title/title`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -465,9 +477,10 @@ It allows to jump to any reachable item, shows info and statistics about a parti
 See the [dedicated chapter](Test-Runner-Config#platform-options) about the options.
 It also allows to mark an item for later reviews.
 
-- **Since:** v2.18.0
-- **Identifier:** `review`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/review/review`
+>- **Since:** v2.18.0
+>- **Identifier:** `review`
+>- **Namespace:** `taoQtiTest/runner/plugins/navigation/review/review`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -495,9 +508,10 @@ Yes | Yes | No | - | - | -
 
 Moves to the next available item or finishes the test
 
-- **Since:** v2.17.0
-- **Identifier:** `next`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/next`
+>- **Since:** v2.17.0
+>- **Identifier:** `next`
+>- **Namespace:** `taoQtiTest/runner/plugins/navigation/next`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -523,9 +537,10 @@ Yes | Yes | No | - | - | -
 
 Moves to the previously available item
 
-- **Since:** v2.17.0
-- **Identifier:** `previous`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/previous`
+>- **Since:** v2.17.0
+>- **Identifier:** `previous`
+>- **Namespace:** `taoQtiTest/runner/plugins/navigation/previous`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -551,9 +566,10 @@ No | Yes | Yes | - | Yes | Yes
 Skips the current item, and move to the next available item or finishes the test.
 The button is displayed only if the current item does allow to skip (Authoring config).
 
-- **Since:** v2.17.0
-- **Identifier:** `skip`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/skip`
+>- **Since:** v2.17.0
+>- **Identifier:** `skip`
+>- **Namespace:** `taoQtiTest/runner/plugins/navigation/skip`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -579,9 +595,10 @@ No | Yes | Yes | Yes | Yes | -
 Moves to the next available section or finishes the test.
 This plugin is configurable through [platform](Test-Runner-Config#platform-options) and [test](Test-Runner-Config#test-options) options.
 
-- **Since:** v2.17.0
-- **Identifier:** `nextSection`
-- **Namespace:** `taoQtiTest/runner/plugins/navigation/nextSection`
+>- **Since:** v2.17.0
+>- **Identifier:** `nextSection`
+>- **Namespace:** `taoQtiTest/runner/plugins/navigation/nextSection`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -611,9 +628,9 @@ No | No | No | - | - | -
 
 Disables the right click and the context menu on items.
 
-- **Since:** v3.1.0
-- **Identifier:** `disableRightClick`
-- **Namespace:** `taoQtiTest/runner/plugins/security/disableRightClick`
+>- **Since:** v3.1.0
+>- **Identifier:** `disableRightClick`
+>- **Namespace:** `taoQtiTest/runner/plugins/security/disableRightClick`
 
 
 ## Tools Plugins
@@ -630,9 +647,10 @@ No | Yes | Yes | - | - | Yes
 Allows the test taker to comment an item.
 The button is displayed only if the current item does allow to comment (Authoring config).
 
-- **Since:** v2.18.0
-- **Identifier:** `comment`
-- **Namespace:** `taoQtiTest/runner/plugins/tools/comment/comment`
+>- **Since:** v2.18.0
+>- **Identifier:** `comment`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/comment/comment`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -656,9 +674,10 @@ No | Yes | No | - | - | -
 
 Displays a document as requested by an event.
 
-- **Since:** v5.29.0
-- **Identifier:** `documentViewer`
-- **Namespace:** `taoQtiTest/runner/plugins/tools/documentViewer/documentViewer`
+>- **Since:** v5.29.0
+>- **Identifier:** `documentViewer`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/documentViewer/documentViewer`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -681,9 +700,10 @@ No | No | Yes | - | - | Yes
 Allows to switch between themes through a menu listing the available themes.
 The list of available themes is configured on the platform.
 
-- **Since:** v3.1.0
-- **Identifier:** `itemThemeSwitcher`
-- **Namespace:** `taoQtiTest/runner/plugins/tools/itemThemeSwitcher/itemThemeSwitcher`
+>- **Since:** v3.1.0
+>- **Identifier:** `itemThemeSwitcher`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/itemThemeSwitcher/itemThemeSwitcher`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -704,9 +724,10 @@ No | Yes | Yes | - | Yes | -
 Gives the student access to a basic calculator.
 The enabling of the calculator is done through a [test option](Test-Runner-Config#test-options).
 
-- **Since:** v2.28.0
-- **Identifier:** `calculator`
-- **Namespace:** `taoQtiTest/runner/plugins/tools/calculator`
+>- **Since:** v2.28.0
+>- **Identifier:** `calculator`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/calculator`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -728,9 +749,10 @@ No | No | No | - | - | -
 
 Zoom in and out the item content
 
-- **Since:** v3.1.0
-- **Identifier:** `zoom`
-- **Namespace:** `taoQtiTest/runner/plugins/tools/zoom`
+>- **Since:** v3.1.0
+>- **Identifier:** `zoom`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/zoom`
+
 - **Events:**
 
 Mode | Event | Parameters | Description
@@ -743,7 +765,7 @@ listen | `disabletools` | | Disables the plugin
 
 # Registry
 
-- **Since:** v5.0.O
+>- **Since:** v5.0.O
 
 The plugins are now managed through a platform registry.
 This allows to manage the plugins platform wide and provide different plugins set per customer.
@@ -814,7 +836,7 @@ Change the state of a plugin to inactive.
 
 # Features
 
-- **Since:** v5.28.O
+>- **Since:** v5.28.O
 
 In addition to the platform registry, it is possible to assign a set of plugins per deliveries through a features management.
 The features are also managed through a platform registry.
