@@ -1,4 +1,6 @@
-## Set up using scripts @since v5.15.0
+## Set up using scripts
+
+>- *since v5.15.0*
 
 Some scripts are provided to easily activate the TestRunner in a particular version.
 
@@ -33,7 +35,9 @@ Old test runner activated
 ```
 
 
-### Check the Version @since v5.30.0
+### Check the Version
+
+>- *since v5.30.0*
 
 From the command line of your server, type and execute the following command:
 
