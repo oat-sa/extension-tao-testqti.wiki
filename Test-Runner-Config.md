@@ -269,7 +269,7 @@ This class have to implements `\oat\taoQtiTest\models\TestContextBuilder`
     'extraContextBuilder' => null,
 ```
 
-### `plugins` *(Default: please see the [plugins chapter](Test-Runner-Plugins))*
+### `plugins`
 
 >- *Default: please see the [plugins chapter](Test-Runner-Plugins)*
 >- *since v2.20.0*
