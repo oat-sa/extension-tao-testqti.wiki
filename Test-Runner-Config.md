@@ -1,5 +1,5 @@
 <!--
-    tags: ["Test Runner:Configuration"]
+tags: ["Test Runner:Configuration"]
 --> 
 
 Test Runner Config
