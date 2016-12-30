@@ -1,3 +1,7 @@
+<!--
+    tags: ["Test Runner:Plugins"]
+--> 
+
 Test Runner Plugins
 ===================
 
