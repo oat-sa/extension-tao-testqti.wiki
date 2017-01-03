@@ -485,6 +485,12 @@ Displays a next section button, that warns, when clicked, the user that they wil
 
 Displays a warning before the user finishes the test
 
+### `x-tao-option-unansweredItemsWarning`
+
+>- *since v5.53.0*
+
+displays a warning before the user finishes the test, but only if there are unanswered/marked for review items
+
 ### `x-tao-option-noExitTimedSectionWarning`
 
 >- *since v5.22.0*
