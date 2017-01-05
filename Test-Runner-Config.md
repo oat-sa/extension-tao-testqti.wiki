@@ -485,7 +485,7 @@ Displays a next section button, that warns, when clicked, the user that they wil
 
 Displays a warning before the user finishes the test
 
-### `x-tao-option-unansweredItemsWarning`
+### `x-tao-option-unansweredWarning`
 
 >- *since v5.53.0*
 
