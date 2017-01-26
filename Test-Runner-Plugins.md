@@ -164,7 +164,9 @@ Displays QTI feedback
 >- **Identifier:** `modalFeedback`
 >- **Namespace:** `taoQtiTest/runner/plugins/content/modalFeedback/modalFeedback`
 
-- **Config:** Set the TAO registry entry `['taoQtiItem/qtiRunner/core/QtiRunner']['inlineModalFeedback']` either to `true` or `false`
+- **Config:** 
+    - Set the TAO registry entry `['taoQtiItem/qtiRunner/core/QtiRunner']['inlineModalFeedback']` either to `true` or `false` (for item authoring)
+    - Set the TAO registry entry `['taoQtiTest/runner/plugins/content/modalFeedback/modalFeedback']['inlineModalFeedback']` either to `true` or `false` (for test runner)
 - **Events:**
 
 Mode | Event | Parameters | Description
