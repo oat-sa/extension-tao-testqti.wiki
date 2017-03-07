@@ -385,7 +385,15 @@ For the old Test Runner only, after resuming test session timers will be reset t
 >- *Default: `\taoQtiTest_helpers_TestSession`*
 >- *since v2.25.0*
 
-Set the namespace of the TestSession class. This class will be used to manage server side of the Test Runner sessions.
+Set the FQCN of the TestSession class. This class will be used to manage server side of the Test Runner sessions.
+
+
+### `test-session`
+
+>- *Default: `\taoQtiTest_helpers_TestSessionStorage`*
+>- *since v6.11.0*
+
+Set the FQCN of the TestSessionStorage class. This class will be used to manage server side storage of the Test Runner sessions.
 
 ```php
     'test-session' => '\taoQtiTest_helpers_TestSession',
