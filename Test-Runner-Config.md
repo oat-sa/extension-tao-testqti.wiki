@@ -117,7 +117,7 @@ When the `progress-indicator` option is set to `position`, define the scope of p
     'progress-indicator-scope' => 'testSection',
 ```
 
-### `progress-indicator-forced
+### `progress-indicator-forced`
 
 >- *Default: `false`*
 >- *since v2.12.0*
@@ -362,6 +362,53 @@ the informational items are not taken into account in the answered/flagged count
     'check-informational' => true,
 ```
 
+### `allow-shortcuts`
+
+>- *Default: `true`*
+>- *since v5.31.0*
+
+Allows to use keyboard shortcuts to interact with the test runner.
+
+```php
+    'allow-shortcuts' => true,
+```
+
+### `shortcuts `
+
+>- *Default: `array()`*
+>- *since v5.31.0*
+
+Shortcuts scheme applied to the test runner.
+
+```php
+    'shortcuts' => [
+        '<target>' => [
+            '<command' => '<shortcut>',
+        ],
+    ],
+```
+
+### `allow-browse-next-item`
+
+>- *Default: `false`*
+>- *since v5.61.0*
+
+Allows to pre-load the next items and put them in a local cache. This option will change the frontend proxy that manages the connection to the server.
+
+```php
+    'allow-browse-next-item' => true,
+```
+
+### `item-cache-size`
+
+>- *Default: 3*
+>- *since v10.1.0*
+
+Defines the number of items to cache, when the feature is allowed (allow-browse-next-item). This is required for caching scenarios.
+
+```php
+    'item-cache-size' => 3,
+```
 
 ## Implementation Options
 
