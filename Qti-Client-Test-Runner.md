@@ -1,3 +1,7 @@
+<!--
+tags: ["Test Runner:History"]
+--> 
+
 ## Set up using scripts
 
 >- *since v5.15.0*
