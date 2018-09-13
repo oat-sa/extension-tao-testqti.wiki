@@ -1,6 +1,11 @@
-# taoQtiTest documentation
+<!--
+tags: ["Test Runner:Index"]
+--> 
 
-Welcome to the extension-tao-testqti wiki!
+## taoQtiTest documentation
+ - [Home](Home): Table of Contents
+ - [Qti Client Test Runner](Qti-Client-Test-Runner): Qti Client Test Runner Setup
+ - [Test Runner](Test-Runner): Overview
+ - [Test Runner Config](Test-Runner-Config): Test-Runner Configuration
+ - [Test Runner Plugins](Test-Runner-Plugins): Test Runner Plugins
 
- - [Test Runner](Test-Runner): A documentation about the Test Runner
- - [Qti Client Test Runner](Qti-Client-Test-Runner): The way to set the Test Runner version
