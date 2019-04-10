@@ -38,6 +38,7 @@ Test Runner Plugins
         - [Item themes switcher](#item-themes-switcher)
         - [Calculator](#calculator)
         - [Zoom](#zoom)
+        - [Highlighter](#highlighter)
 - [Registry](#registry)
     - [Registry API](#registry-api)
 - [Features](#features)
@@ -86,7 +87,7 @@ This plugin is required since it is responsible of the messages display.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `alert.*` | `message`, `callback` | Displays an alert message, the provided callback will be invoked once the test taker will acknowledge
 listen | `confirm.*` | `message`, `accept`, `reject` | Displays a confirm message, the provided callbacks will be invoked with respect to the test taker response
 listen | `closedialog.*` | `accept` | Close all dialogs. The namespace of the event allows to restrict the target. By default all dialogs will be closed with reject. The `accept` parameter allows to close with accept.
@@ -107,7 +108,7 @@ Displays messages when a test taker leaves the test.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `leave` | `data` | When the `leave` event comes with a message, displays it and wait before allowing to end the session
 emit | 'alert.leave' | `data.message` | Displays an alert message to bring the exit reason to the test taker
 
@@ -128,7 +129,7 @@ Sub-plugin used by the QTI Feedback feature. Displays the feedback using a modal
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 emit | `plugin-resume.itemAlertMessage` | | The test taker has acknowledged the feedback
 
 
@@ -148,7 +149,7 @@ Sub-plugin used by the QTI Feedback feature. Displays the feedback by injecting 
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 emit | `plugin-resume.itemInlineMessage` | | The test taker has acknowledged the feedback
 
 
@@ -170,7 +171,7 @@ Displays QTI feedback
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `modalFeedbacks` | `renderingQueue`,`done`,`inline` | Displays the feedback as requested
 listen | `plugin-resume.itemAlertMessage` | | Closes the feedback as the test taker acknowledge it
 listen | `plugin-resume.itemInlineMessage` | | Closes the feedback as the test taker acknowledge it
@@ -191,7 +192,7 @@ Displays notifications into feedback popups.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `error` | `err` | Displays message when an error occurs
 listen | `danger` | `message` | Warns the user about something, with a danger level
 listen | `warning` | `message` | Warns the user about something
@@ -216,7 +217,7 @@ Shows a loading bar when the test is loading
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `unloaditem` | | Displays the loading bar
 listen | `renderitem` | | Hide the loading bar
 
@@ -249,7 +250,7 @@ Add an overlay over items when disabled
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `disableitem` | | Displays the overlay
 listen | `enableitem` | | Hides the overlay
 listen | `unloaditem` | | Hides the overlay
@@ -286,7 +287,7 @@ Reduce the size of the tools when the available space is not enough
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `renderitem` | | Update the size of the bar
 listen | `loaditem` | | Update the size of the bar
 
@@ -306,7 +307,7 @@ Displays the test rubric blocks
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `ready` | | Hides the rubric blocks if any
 listen | `loadrubricblock` | | Inject and displays the rubric blocks if any
 listen | `renderitem` | | Shows the rubric blocks if any
@@ -333,7 +334,7 @@ Pauses the test when the network looses the connection
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `window`.`offline` | | The browser looses the connection
 listen | `window`.`online` | | The browser retrieves the connection
 listen | `error` | | Detect connection error
@@ -359,7 +360,7 @@ Record accurately time spent by the test taker
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `renderitem` | | Enables the plugin
 listen | `enableitem` | | Enables the plugin
 listen | `disableitem` | | Disables the plugin
@@ -386,7 +387,7 @@ Displays the current progression within the test by using a progress bar.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `ready`| | Updates the progress bar
 listen | `loaditem`| | Updates the progress bar
 
@@ -407,7 +408,7 @@ Also detects state inconsistency, then leave immediately the test.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 emit | `destroy` | | Force to leave the test if the state is inconsistent
 emit | `leave` | `data` | Force to leave the test it has been paused or finished, provide a message to display
 
@@ -429,7 +430,7 @@ Add countdown when remaining time
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `storechange` | | Clear the storage when changing store
 listen | `loaditem` | | Updates the timers
 listen | `resumeitem` | | Updates the timers
@@ -490,7 +491,7 @@ It also allows to mark an item for later reviews.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `render` | | Displays the panel, enable/disable the "Mark for review" button
 listen | `loaditem` | | Updates the panel, enable/disable the "Mark for review" button
 listen | `enabletools` | | Enables the plugin
@@ -521,7 +522,7 @@ Moves to the next available item or finishes the test
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `enablenav` | |  Enables the button
 listen | `disablenav` | |  Disables the button
@@ -550,7 +551,7 @@ Moves to the previously available item
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `enablenav` | |  Enables the button
 listen | `disablenav` | |  Disables the button
@@ -579,7 +580,7 @@ The button is displayed only if the current item does allow to skip (Authoring c
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `enablenav` | |  Enables the button
 listen | `disablenav` | |  Disables the button
@@ -608,7 +609,7 @@ This plugin is configurable through [platform](Test-Runner-Config#platform-optio
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `enablenav` | |  Enables the button
 listen | `disablenav` | |  Disables the button
@@ -660,7 +661,7 @@ The button is displayed only if the current item does allow to comment (Authorin
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `enabletools` | |  Enables the button
 listen | `disabletools` | |  Disables the button
@@ -687,7 +688,7 @@ Displays a document as requested by an event.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | DOM.`viewDocument` | `document` | Displays a panel to show the requested document
 listen | `renderitem` | | Enables the plugin, listen to DOM event `viewDocument`
 listen | `enabletools` | | Enables the plugin
@@ -713,7 +714,7 @@ The list of available themes is configured on the platform.
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | |  Shows/hides the button
 listen | `renderitem` | |  Enables the button, ensures the selected theme is applied
 listen | `enabletools` | |  Enables the button
@@ -737,7 +738,7 @@ The enabling of the calculator is done through a [test option](Test-Runner-Confi
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | | Shows/hides the plugin
 listen | `renderitem` | | Enables the plugin
 listen | `enabletools` | | Enables the plugin
@@ -762,16 +763,38 @@ Zoom in and out the item content
 - **Events:**
 
 Mode | Event | Parameters | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 listen | `loaditem` | | Enables the plugin and shows the buttons
 listen | `renderitem` | | Enables the plugin and targets the item content
 listen | `enabletools` | | Enables the plugin
 listen | `disabletools` | | Disables the plugin
 
+### Highlighter
+
+Required | Default | Configurable | Platform Option | Test Option | Other Option
+--- | --- | --- | --- | --- | ---
+No | No | Yes | - | - | Yes
+
+Allows a Test-Taker to mark passages of text in an Item.
+
+>- **Since:** v5.37.0
+>- **Identifier:** `highlighter`
+>- **Namespace:** `taoQtiTest/runner/plugins/tools/highlighter`
+
+- **Events:**
+
+Mode | Event | Parameters | Description
+--- | --- | --- | ---
+listen | `loaditem` | | Enables the plugin and shows the buttons
+listen | `renderitem` | | Enables the plugin and targets the item content
+listen | `enabletools` | | Enables the plugin
+listen | `disabletools` | | Disables the plugin
+emit | `start` | | Highlighting mode started
+emit | `end` | | Highlighting mode stopped
 
 # Registry
 
->- **Since:** v5.0.O
+>- **Since:** v5.0.0
 
 The plugins are now managed through a platform registry.
 This allows to manage the plugins platform wide and provide different plugins set per customer.
